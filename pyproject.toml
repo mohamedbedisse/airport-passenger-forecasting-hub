@@ -1,0 +1,9 @@
+[project]
+name = "airport-forecasting-hub"
+version = "0.1.0"
+description = "Airport passenger traffic forecasting and monitoring portfolio project"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

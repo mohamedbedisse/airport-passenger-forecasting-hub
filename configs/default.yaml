@@ -1,0 +1,40 @@
+data:
+  raw_path: data/raw/sample_airport_traffic.csv
+  processed_path: data/processed/airport_traffic_features.csv
+  start_date: '2016-01-01'
+  periods: 108
+  frequency: MS
+  airports: [NCE, LYS, TLS, NTE, BOD]
+  random_seed: 42
+
+forecast:
+  target: passengers
+  date_col: date
+  group_col: airport
+  horizon: 12
+  train_size: 72
+  seasonal_periods: 12
+  backtest_initial_train_size: 60
+  backtest_step: 6
+
+models:
+  enabled: [naive, seasonal_naive, moving_average, holt_winters, random_forest]
+  moving_average_window: 12
+  sarima_order: [1, 1, 1]
+  sarima_seasonal_order: [1, 1, 1, 12]
+  random_forest:
+    n_estimators: 200
+    max_depth: 8
+    random_state: 42
+
+monitoring:
+  recent_window: 12
+  mape_alert_threshold: 15
+  drift_z_threshold: 2.5
+
+
+database:
+  # Optional: set AIRPORT_DB_URL to load vw_forecasting_monthly_traffic from MySQL.
+  # Example: mysql+pymysql://airport_user:airport_pass@127.0.0.1:3306/airport_ops
+  forecasting_view: vw_forecasting_monthly_traffic
+  sql_export_path: data/processed/sql_forecasting_dataset.csv

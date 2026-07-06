@@ -1,0 +1,37 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: airport_ops_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: airport_ops
+      MYSQL_USER: airport_user
+      MYSQL_PASSWORD: airport_pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - airport_mysql_data:/var/lib/mysql
+    command: --default-authentication-plugin=mysql_native_password
+
+  streamlit:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      - PYTHONPATH=/app/src
+    depends_on:
+      - mysql
+
+  api:
+    build: .
+    command: uvicorn airport_forecasting_hub.api.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    environment:
+      - PYTHONPATH=/app/src
+    depends_on:
+      - mysql
+
+volumes:
+  airport_mysql_data:
